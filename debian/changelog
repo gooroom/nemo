@@ -1,3 +1,92 @@
+nemo (6.4.5-1+grm5~alpha1) unstable; urgency=medium
+
+  * Rebuild for gooroom-5.0
+  * Add missing Build-Depends: libjson-glib-dev
+  * Remove nemo-convert-metadata from nemo.install (removed upstream)
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Fri, 21 Feb 2026 10:00:00 +0900
+
+nemo (6.4.5-1) unstable; urgency=medium
+
+  * New upstream version 6.4.5
+  * Update standards version to 4.7.2, no changes needed
+
+ -- Fabio Fantoni <fantonifabio@tiscali.it>  Sat, 01 Mar 2025 15:03:06 +0100
+
+nemo (6.4.3-1) unstable; urgency=medium
+
+  * New upstream version 6.4.3
+  * d/control:
+    - replace old site in homepage with upstream repository
+    - remove libxml2-dev from build-deps
+    - add gir1.2-xmlb-2.0 to nemo-data deps
+    - remove odt2txt from nemo recommends
+    - Bump deps and reverse dep breaks to 6.4
+  * Improve d/gbp.conf
+
+ -- Fabio Fantoni <fantonifabio@tiscali.it>  Sun, 19 Jan 2025 17:38:58 +0100
+
+nemo (6.2.8-1) unstable; urgency=medium
+
+  * d/gbp.conf: change debian-branch and upstream-branch to follow DEP14
+  * New upstream version 6.2.8
+  * Update d/changelog
+
+ -- Fabio Fantoni <fantonifabio@tiscali.it>  Sat, 19 Oct 2024 15:28:22 +0200
+
+nemo (6.2.7-1) unstable; urgency=medium
+
+  [ Joshua Peisach ]
+  * New upstream version 6.2.7
+  * Add libjson-glib-dev to build deps
+  * Bump deps and reverse dep breaks to 6.2
+
+  [ Fabio Fantoni ]
+  * Update standards version to 4.7.0, no changes needed
+  * Add d/README.source with a wiki link with details about packaging
+
+ -- Fabio Fantoni <fantonifabio@tiscali.it>  Fri, 04 Oct 2024 18:56:34 +0200
+
+nemo (6.0.2-2) unstable; urgency=medium
+
+  * Release to unstable
+  * d/control: remove hardcoded libcinnamon-desktop4 dep in nemo
+
+ -- Fabio Fantoni <fantonifabio@tiscali.it>  Sun, 31 Mar 2024 20:19:55 +0200
+
+nemo (6.0.2-1) experimental; urgency=medium
+
+  * New upstream version 6.0.2
+  * Update d/copyright
+  * Bump deps and reverse dep breaks to 6.0
+
+ -- Fabio Fantoni <fantonifabio@tiscali.it>  Sun, 11 Feb 2024 14:02:12 +0100
+
+nemo (5.8.5-2) unstable; urgency=medium
+
+  * Release to unstable
+
+ -- Fabio Fantoni <fantonifabio@tiscali.it>  Fri, 29 Sep 2023 13:41:57 +0200
+
+nemo (5.8.5-1) experimental; urgency=medium
+
+  * New upstream bugfix version 5.8.5
+
+ -- Fabio Fantoni <fantonifabio@tiscali.it>  Sat, 23 Sep 2023 11:15:36 +0200
+
+nemo (5.8.4-1) experimental; urgency=medium
+
+  * New upstream version 5.8.4
+  * Bump reverse dep breaks to 5.8
+
+ -- Fabio Fantoni <fantonifabio@tiscali.it>  Fri, 14 Jul 2023 13:24:43 +0200
+
+nemo (5.6.5-1) unstable; urgency=medium
+
+  * New upstream bigfix version 5.6.5
+
+ -- Fabio Fantoni <fantonifabio@tiscali.it>  Fri, 26 May 2023 11:28:24 +0200
+
 nemo (5.6.4-1) unstable; urgency=medium
 
   * New upstream bugfix version 5.6.4
