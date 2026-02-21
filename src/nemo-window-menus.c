@@ -304,19 +304,6 @@ action_preferences_callback (GtkAction *action,
 }
 
 static void
-action_plugins_callback (GtkAction *action,
-                         gpointer user_data)
-{
-    GtkWindow *window;
-
-    if (!NEMO_IS_DESKTOP_WINDOW (user_data)) {
-        window = GTK_WINDOW (user_data);
-
-        nemo_file_management_properties_dialog_show (window, "plugins");
-    }
-}
-
-static void
 action_about_nemo_callback (GtkAction *action,
 				gpointer user_data)
 {
@@ -1024,7 +1011,6 @@ action_icon_view_callback (GtkAction *action,
     window = NEMO_WINDOW (user_data);
 
     set_content_view_type (window, NEMO_ICON_VIEW_ID);
-    toolbar_set_view_button (ICON_VIEW, nemo_window_get_active_pane(window));
 }
 
 
@@ -1037,7 +1023,6 @@ action_list_view_callback (GtkAction *action,
     window = NEMO_WINDOW (user_data);
 
     set_content_view_type (window, NEMO_LIST_VIEW_ID);
-    toolbar_set_view_button (LIST_VIEW, nemo_window_get_active_pane(window));
 }
 
 
@@ -1050,7 +1035,6 @@ action_compact_view_callback (GtkAction *action,
     window = NEMO_WINDOW (user_data);
 
     set_content_view_type (window, FM_COMPACT_VIEW_ID);
-    toolbar_set_view_button (COMPACT_VIEW, nemo_window_get_active_pane(window));
 }
 
 guint
@@ -1068,15 +1052,14 @@ action_for_view_id (const char *view_id)
 }
 
 void
-toolbar_set_view_button (guint action_id, NemoWindowPane *pane)
+toolbar_set_view_button (guint action_id, NemoWindow *window)
 {
     GtkAction *action, *action1, *action2;
     GtkActionGroup *action_group;
     if (action_id == NULL_VIEW) {
         return;
     }
-    action_group = nemo_window_pane_get_toolbar_action_group (pane);
-
+    action_group = nemo_window_pane_get_toolbar_action_group (nemo_window_get_active_pane (window));
 
     action = gtk_action_group_get_action(action_group,
                                          NEMO_ACTION_ICON_VIEW);
@@ -1090,20 +1073,20 @@ toolbar_set_view_button (guint action_id, NemoWindowPane *pane)
                          0, 0,
                          NULL,
                          action_icon_view_callback,
-                         NULL);
+                         window);
 
     g_signal_handlers_block_matched (action1,
                          G_SIGNAL_MATCH_FUNC,
                          0, 0,
                          NULL,
                          action_list_view_callback,
-                         NULL);
+                         window);
     g_signal_handlers_block_matched (action2,
                          G_SIGNAL_MATCH_FUNC,
                          0, 0,
                          NULL,
                          action_compact_view_callback,
-                         NULL);
+                         window);
 
     if (action_id != ICON_VIEW) {
         gtk_toggle_action_set_active(GTK_TOGGLE_ACTION(action), FALSE);
@@ -1128,7 +1111,7 @@ toolbar_set_view_button (guint action_id, NemoWindowPane *pane)
                            0, 0,
                            NULL,
                            action_icon_view_callback,
-                           NULL);
+                           window);
 
 
     g_signal_handlers_unblock_matched (action1,
@@ -1136,7 +1119,7 @@ toolbar_set_view_button (guint action_id, NemoWindowPane *pane)
                            0, 0,
                            NULL,
                            action_list_view_callback,
-                           NULL);
+                           window);
 
 
     g_signal_handlers_unblock_matched (action2,
@@ -1144,7 +1127,7 @@ toolbar_set_view_button (guint action_id, NemoWindowPane *pane)
                            0, 0,
                            NULL,
                            action_compact_view_callback,
-                           NULL);
+                           window);
 
 }
 
@@ -1324,10 +1307,26 @@ action_new_folder_callback (GtkAction *action,
 static void
 open_in_terminal_other (const gchar *path)
 {
-    gchar *argv[2];
-    argv[0] = g_settings_get_string (gnome_terminal_preferences, GNOME_DESKTOP_TERMINAL_EXEC);
-    argv[1] = NULL;
-    g_spawn_async(path, argv, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL, NULL, NULL);
+    gchar *gsetting_terminal;
+    gchar **token;
+    gchar **argv;
+    gint i;
+
+    gsetting_terminal = g_settings_get_string (gnome_terminal_preferences,
+                                               GNOME_DESKTOP_TERMINAL_EXEC);
+
+    token = g_strsplit (gsetting_terminal, " ", 0);
+    argv = g_new (gchar *, g_strv_length (token) + 1);
+    for (i = 0; token[i] != NULL; i++) {
+        argv[i] = token[i];
+    }
+    argv[i] = NULL;
+
+    g_spawn_async (path, argv, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL, NULL, NULL);
+
+    g_free (gsetting_terminal);
+    g_strfreev (token);
+    g_free (argv);
 }
 
 
@@ -1378,10 +1377,6 @@ static const GtkActionEntry main_entries[] = {
                                  N_("Prefere_nces"),
                                  NULL, N_("Edit Nemo preferences"),
                                  G_CALLBACK (action_preferences_callback) },
-                               { NEMO_ACTION_PLUGIN_MANAGER, NULL,
-                                 N_("Plugins"),
-                                 "<alt>p", N_("Manage extensions, actions and scripts"),
-                                 G_CALLBACK (action_plugins_callback) },
 #ifdef TEXT_CHANGE_UNDO
   /* name, stock id, label */  { "Undo", NULL, N_("_Undo"),
                                  "<control>Z", N_("Undo the last text change"),

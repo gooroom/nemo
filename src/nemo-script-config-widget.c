@@ -26,7 +26,8 @@ typedef struct {
 static void
 script_proxy_free (ScriptProxy *proxy)
 {
-    g_clear_pointer (&proxy->name, g_free);
+    g_free (proxy->name);
+    g_free (proxy);
 }
 
 static GtkWidget *
@@ -113,7 +114,7 @@ populate_from_directory (NemoScriptConfigWidget *widget, const gchar *path)
                 continue;
             }
 
-            ScriptProxy *p = g_slice_new0 (ScriptProxy);
+            ScriptProxy *p = g_new0 (ScriptProxy, 1);
             p->name = g_strdup (name);
             p->widget = widget;
 
@@ -341,7 +342,7 @@ nemo_script_config_widget_init (NemoScriptConfigWidget *self)
     g_free (title);
     g_free (markup);
 
-    GtkWidget *widget = gtk_button_new_from_icon_name ("folder", GTK_ICON_SIZE_BUTTON);
+    GtkWidget *widget = gtk_button_new_from_icon_name ("folder-symbolic", GTK_ICON_SIZE_BUTTON);
 
     GtkWidget *bb = nemo_config_base_widget_get_buttonbox (NEMO_CONFIG_BASE_WIDGET (self));
     gtk_box_pack_end (GTK_BOX (bb),
