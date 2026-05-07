@@ -1,7 +1,8 @@
 Source: nemo
 Section: misc
 Priority: optional
-Maintainer: Debian Cinnamon Team <debian-cinnamon@lists.debian.org>
+Maintainer: Gooroom <gooroom@gooroom.kr>
+XSBC-Original-Maintainer: Debian Cinnamon Team <debian-cinnamon@lists.debian.org>
 Uploaders:
  Maximiliano Curia <maxy@debian.org>,
  Margarita Manterola <marga@debian.org>,
@@ -43,8 +44,8 @@ Build-Depends:
 Standards-Version: 4.6.2
 Rules-Requires-Root: no
 Homepage: http://cinnamon.linuxmint.com/
-Vcs-Browser: https://salsa.debian.org/cinnamon-team/nemo
-Vcs-Git: https://salsa.debian.org/cinnamon-team/nemo.git
+Vcs-Browser: https://github.com/gooroom/nemo
+Vcs-Git: https://github.com/gooroom/nemo.git
 
 Package: gir1.2-nemo-3.0
 Architecture: any

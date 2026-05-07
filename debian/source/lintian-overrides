@@ -1,0 +1,4 @@
+nemo source: no-nmu-in-changelog
+nemo source: source-nmu-has-incorrect-version-number
+nemo source: latest-debian-changelog-entry-without-new-date
+nemo source: unknown-field Original-Maintainer

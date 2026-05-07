@@ -1,3 +1,9 @@
+nemo (6.4.5-1+grm5u1) gooroom-5.0; urgency=medium
+
+  * local package: Release for gooroom-5.0
+
+ -- jongkyung.woo <jkwoo@gooroom.kr>  Wed, 07 May 2026 10:00:00 +0900
+
 nemo (6.4.5-1+grm5~alpha1) unstable; urgency=medium
 
   * Rebuild for gooroom-5.0
